@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081321">
+    <title>Карта неба — SkyWatch
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html"><span>✦
+      </span>SKYWATCH
+      </a>
+      <nav>
+        <a href="index.html">Земля зараз
+        </a><a class="selected" href="sky.html">Карта неба
+        </a><a href="science.html">Як це працює
+        </a>
+      </nav>
+      <span class="live"><i></i>НЕБО НА МОМЕНТ ЗАРАЗ
+      </span>
+    </header>
+    <main class="wrap subpage">
+      <div class="eyebrow">
+        ОРІЄНТАЦІЯ НА НЕБІ / 01
+      </div>
+      <h1 class="page-title">
+        Подивись угору
+        <br>
+        <em>з правильної сторони.
+        </em>
+      </h1>
+      <p class="page-lead">
+        Карта перераховує положення зір для обраного міста й поточного часу. Перетягуй її, щоб обертати огляд; натисни напрямок, щоб повернути карту до нього.
+      </p>
+      <div class="sky-controls">
+        <label class="city-control">
+          МІСЦЕ СПОСТЕРЕЖЕННЯ
+          <select id="sky-city">
+            <option value="rivne">
+              Рівне, Україна
+            </option>
+            <option value="kyiv">
+              Київ, Україна
+            </option>
+            <option value="lviv">
+              Львів, Україна
+            </option>
+            <option value="odesa">
+              Одеса, Україна
+            </option>
+            <option value="paris">
+              Париж, Франція
+            </option>
+            <option value="tokyo">
+              Токіо, Японія
+            </option>
+            <option value="chicago">
+              Чикаго, США
+            </option>
+          </select>
+        </label>
+        <div class="view-buttons">
+          <span>ДИВИТИСЯ НА
+          </span><button data-az="0">Північ
+          </button><button data-az="90">Схід
+          </button><button data-az="180">Південь
+          </button><button data-az="270">Захід
+          </button>
+        </div>
+        <div class="sky-now" id="sky-time">
+          Завантаження часу…
+        </div>
+        <div id="sun-status" class="sun-status">
+          Обчислюємо темряву…
+        </div>
+      </div>
+      <div class="sky-layout">
+        <section class="chart-panel">
+          <div class="chart-header">
+            <div>
+              <strong id="view-label">Огляд небосхилу
+              </strong><span>Висота над горизонтом показана від краю до центру
+              </span>
+            </div>
+            <span class="chart-legend"><i></i>зорі вище горизонту
+            </span>
+          </div>
+          <canvas id="sky-chart" aria-label="Інтерактивна карта зоряного неба"></canvas>
+          <div class="chart-foot">
+            <span>ГОРИЗОНТ · 0°
+            </span><span>ЗЕНИТ · 90°
+            </span><span>ПЕРЕТЯГУЙ КАРТУ МИШКОЮ АБО ПАЛЬЦЕМ
+            </span>
+          </div>
+        </section>
+        <aside class="visible-panel">
+          <div class="mini-heading">
+            СУЗІР’Я НАД ГОРИЗОНТОМ ЗАРАЗ
+          </div>
+          <p class="aside-intro">
+            Ці яскраві зорі геометрично вище горизонту. Щоб побачити їх насправді, потрібні темрява, ясне небо й відкритий огляд.
+          </p>
+          <div id="visible-list" class="visible-list">
+          </div>
+          <button id="toggle-visible" class="list-toggle" type="button" hidden></button>
+          <div id="sky-empty" class="empty-state" hidden>
+            За вибраного часу яскраві зорі з нашого списку нижче горизонту. Спробуй повернутися в інший бік або перевір пізніше.
+          </div>
+        </aside>
+      </div>
+      <div class="note-box">
+        <strong>Як читати карту
+        </strong>
+        <p>
+          Компасна сторона вказана в картках сузір’їв. Висота — кут над горизонтом: 0° біля землі, 90° просто над головою. Реальне небо може бути не видно крізь хмари, засвічення міста чи перешкоди.
+        </p>
+        <p>
+          Це навчальна схема яскравих зір, не телескопічний атлас. Положення розраховані з небесних координат зір і координат міста.
+        </p>
+      </div>
+    </main>
+    <footer class="footer">
+      <a class="brand" href="index.html"><span>✦
+      </span>SKYWATCH
+      </a><span>Положення зір змінюється разом із обертанням Землі
+      </span><a href="science.html">Про розрахунок
+      </a>
+    </footer>
+    <script src="js/cities.js"></script><script src="js/astro-math.js"></script><script src="js/astro-data.js"></script><script src="js/sky.js"></script>
+  </body>
+</html>

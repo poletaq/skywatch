@@ -1,0 +1,1361 @@
+:root {
+  color-scheme: dark;
+  --bg: #081321;
+  --panel: #101e30;
+  --panel-soft: #0d1a2a;
+  --text: #edf3ff;
+  --muted: #a7b6ca;
+  --subtle: #778aa4;
+  --line: rgba(178,
+  202,
+  235,
+  .17);
+  --accent: #a9c1ff;
+  --mint: #89dfc3;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 72% 0%,
+  #14294a 0,
+  transparent 37%),
+  var(--bg);
+  color: var(--text);
+  font-family: Manrope,
+  "Segoe UI",
+  sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+a {
+  color: inherit;
+}
+.topbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 0 max(calc((100vw - 1180px) / 2),
+  5vw);
+  border-bottom: 1px solid var(--line);
+  background: rgba(8,
+  19,
+  33,
+  .82);
+}
+.brand {
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-decoration: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.brand span {
+  color: var(--accent);
+  font-size: 20px;
+  margin-right: 7px;
+}
+nav {
+  display: flex;
+  gap: 30px;
+}
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+nav a:hover,
+nav a.selected {
+  color: #fff;
+}
+.live {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.live i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  margin-right: 8px;
+  box-shadow: 0 0 12px #89dfc3aa;
+}
+.wrap {
+  width: min(1180px,
+  90vw);
+  margin: 0 auto;
+}
+.hero {
+  min-height: 490px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 25px;
+  overflow: hidden;
+}
+.hero-copy {
+  padding: 75px 0;
+  position: relative;
+  z-index: 1;
+}
+.eyebrow {
+  color: #aabce0;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1.7px;
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+.hero h1,
+.page-title {
+  font-size: clamp(42px,
+  6vw,
+  70px);
+  letter-spacing: -2.8px;
+  line-height: 1.12;
+  font-weight: 700;
+  margin: 23px 0 20px;
+}
+h1 em,
+h2 em {
+  color: var(--accent);
+  font-family: Georgia,
+  serif;
+  font-weight: 400;
+}
+.hero-copy p,
+.page-lead {
+  max-width: 590px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+.button {
+  display: inline-flex;
+  gap: 26px;
+  align-items: center;
+  margin-top: 17px;
+  padding: 12px 17px;
+  border: 1px solid #839bca88;
+  border-radius: 5px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+.button span {
+  color: var(--accent);
+}
+.hero-orbit {
+  width: min(440px,
+  42vw);
+  aspect-ratio: 1;
+  justify-self: end;
+  position: relative;
+  border: 1px solid #9db7ec27;
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+.hero-orbit::before,
+.hero-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid #9db7ec20;
+  border-radius: 50%;
+  transform: rotate(58deg) scaleX(1.45);
+}
+.hero-orbit::after {
+  transform: rotate(-63deg) scaleX(1.35);
+}
+.hero-earth {
+  position: absolute;
+  width: 45%;
+  aspect-ratio: 1;
+  left: 28%;
+  top: 28%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 31% 28%,
+  #819bc5,
+  #304d7b 40%,
+  #16233a 78%);
+  box-shadow: inset -24px -18px 38px #07101d,
+  0 0 65px #718fce35;
+}
+.orbit-label {
+  position: absolute;
+  color: #98acce;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transform: rotate(18deg);
+}
+.label-a {
+  top: 11%;
+  left: 8%;
+}
+.label-b {
+  top: 55%;
+  right: -3%;
+}
+.label-c {
+  bottom: 10%;
+  left: 17%;
+}
+.section-block {
+  padding: 55px 0 72px;
+}
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 26px;
+}
+.section-heading h2,
+.sky-teaser h2,
+.sources h2 {
+  font-size: 32px;
+  letter-spacing: -.8px;
+  line-height: 1.25;
+  margin: 8px 0;
+}
+.section-intro {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 0;
+}
+.city-control {
+  display: grid;
+  gap: 6px;
+  min-width: 225px;
+  color: #9eb0c9;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+select {
+  width: 100%;
+  background: #101e30;
+  color: var(--text);
+  border: 1px solid #6880a755;
+  border-radius: 5px;
+  padding: 11px 35px 11px 12px;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+  outline: none;
+}
+select:focus {
+  border-color: var(--accent);
+}
+.weather-layout {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 16px;
+}
+.current-card,
+.forecast-card,
+.metric-card,
+.chart-panel,
+.visible-panel {
+  background: linear-gradient(140deg,
+  #122239,
+  #0d1929);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.current-card {
+  min-height: 225px;
+  padding: 24px 28px;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #dce7f8;
+  font-size: 14px;
+}
+.pin {
+  color: var(--accent);
+  font-size: 18px;
+  margin-right: 9px;
+}
+.data-time {
+  color: var(--subtle);
+  font-size: 11px;
+}
+.current-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px 0 5px;
+}
+.temperature {
+  font-size: 66px;
+  line-height: 1.1;
+  letter-spacing: -3px;
+  font-weight: 600;
+}
+.condition {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+.weather-symbol {
+  font-size: 58px;
+  filter: drop-shadow(0 5px 16px #a8c3ff65);
+  margin-right: 12px;
+}
+.current-extra {
+  color: #b7c5d9;
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.forecast-card {
+  padding: 24px;
+}
+.mini-heading {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #aab9d0;
+  font-weight: 800;
+}
+.forecast-list {
+  display: grid;
+  grid-template-columns: repeat(5,
+  1fr);
+  gap: 10px;
+  margin-top: 25px;
+}
+.forecast-day {
+  text-align: center;
+  color: #b2c0d4;
+  font-size: 11px;
+}
+.forecast-day .icon {
+  font-size: 21px;
+  margin: 12px 0;
+}
+.forecast-day strong {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.forecast-day small {
+  color: #94a3b7;
+  font-size: 11px;
+}
+.metric-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4,
+  1fr);
+  gap: 14px;
+}
+.metric-card {
+  padding: 20px;
+  min-height: 220px;
+}
+.metric-title {
+  display: flex;
+  justify-content: space-between;
+  color: #a7b8d2;
+  font-size: 10px;
+  letter-spacing: .9px;
+  font-weight: 800;
+  gap: 8px;
+}
+.metric-title b {
+  color: #7188ac;
+  font-size: 10px;
+}
+.metric-value {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 17px 0 8px;
+}
+.metric-value strong {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.metric-value small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.metric-card p {
+  min-height: 64px;
+  color: #b1bfd2;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 13px;
+}
+.meter {
+  height: 4px;
+  background: #27374e;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,
+  #7799e5,
+  #99dec9);
+  border-radius: inherit;
+}
+.weather-note {
+  color: #91a2b9;
+  font-size: 12px;
+  padding: 13px 2px 0;
+}
+.sky-teaser {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 30px;
+  padding: 42px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0d1929;
+}
+.sky-teaser p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 530px;
+}
+.text-link {
+  color: #bfd0ff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+.text-link span {
+  margin-left: 7px;
+}
+.teaser-art {
+  min-height: 180px;
+  position: relative;
+  border-radius: 7px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 55% 30%,
+  #25416d,
+  #0a1424 67%);
+}
+.teaser-art span {
+  position: absolute;
+  color: #e3ecff;
+  text-shadow: 0 0 10px #bbd3ff;
+}
+.teaser-art span:nth-child(1) {
+  left:20%;
+  top:25%
+}
+.teaser-art span:nth-child(2) {
+  left:67%;
+  top:18%
+}
+.teaser-art span:nth-child(3) {
+  left:44%;
+  top:57%
+}
+.teaser-art span:nth-child(4) {
+  left:79%;
+  top:66%
+}
+.teaser-art span:nth-child(5) {
+  left:34%;
+  top:78%
+}
+.teaser-caption {
+  position: absolute;
+  right: 16px;
+  bottom: 13px;
+  color: #aab9d0 !important;
+  text-shadow: none !important;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+.science-strip {
+  display: grid;
+  grid-template-columns: repeat(3,
+  1fr);
+  gap: 14px;
+}
+.science-strip article {
+  padding: 22px;
+  border-left: 2px solid #849fd6;
+  background: #0e1b2b;
+}
+.science-strip article span {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+}
+.science-strip h3 {
+  font-size: 17px;
+  margin: 9px 0;
+}
+.science-strip p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.8;
+}
+.footer {
+  min-height: 86px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px max(calc((100vw - 1180px) / 2),
+  5vw);
+  color: #9aaac0;
+  font-size: 11px;
+}
+.footer a:not(.brand) {
+  text-decoration: none;
+  color: #bdcbdf;
+}
+.subpage {
+  padding-top: 58px;
+  padding-bottom: 80px;
+}
+.page-title {
+  margin-bottom: 15px;
+}
+.page-lead {
+  margin-bottom: 30px;
+  max-width: 780px;
+}
+.sky-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 17px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0d1a2a;
+  margin: 28px 0 16px;
+}
+.view-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.view-buttons span {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  font-weight: 800;
+  margin-right: 4px;
+}
+.view-buttons button {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #14243a;
+  color: #e1eafa;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.view-buttons button:hover {
+  border-color: var(--accent);
+}
+.sky-now {
+  color: #cad7e9;
+  margin-left: auto;
+  font-size: 12px;
+}
+.sky-layout {
+  display: grid;
+  grid-template-columns: minmax(0,
+  1.45fr) minmax(270px,
+  .55fr);
+  gap: 16px;
+}
+.chart-panel {
+  padding: 18px;
+  overflow: hidden;
+}
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.chart-header strong,
+.chart-header span {
+  display: block;
+}
+.chart-header strong {
+  font-size: 14px;
+}
+.chart-header div span {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+.chart-legend {
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.chart-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #fff0b8;
+  border-radius: 50%;
+  margin-right: 6px;
+  box-shadow: 0 0 8px #ffe8a4;
+}
+#sky-chart {
+  display: block;
+  width: 100%;
+  height: min(58vw,
+  510px);
+  min-height: 340px;
+  margin: 12px auto;
+  cursor: grab;
+  touch-action: none;
+}
+#sky-chart:active {
+  cursor: grabbing;
+}
+.chart-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #889bb7;
+  font-size: 9px;
+  letter-spacing: .8px;
+}
+.visible-panel {
+  padding: 20px;
+}
+.aside-intro {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.visible-list {
+  display: grid;
+  gap: 9px;
+}
+.constellation-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #101f32;
+  text-decoration: none;
+  color: var(--text);
+}
+.constellation-link:hover {
+  border-color: #91a9dc;
+}
+.constellation-link strong {
+  display: block;
+  font-size: 13px;
+}
+.constellation-link span {
+  display: block;
+  color: #b2c0d4;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.constellation-link small {
+  display: block;
+  color: #8ca3c9;
+  font-size: 10px;
+  margin-top: 6px;
+}
+.empty-state {
+  color: var(--muted);
+  padding: 14px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.note-box {
+  margin-top: 17px;
+  padding: 20px 22px;
+  border-left: 2px solid var(--accent);
+  background: #0e1b2b;
+}
+.note-box strong {
+  font-size: 14px;
+}
+.note-box p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 8px 0 0;
+}
+.lesson {
+  display: grid;
+  grid-template-columns: 48px minmax(0,
+  1fr) minmax(200px,
+  .55fr);
+  gap: 22px;
+  align-items: start;
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+}
+.lesson-number {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 800;
+  padding-top: 2px;
+}
+.lesson h2 {
+  font-size: 24px;
+  margin: 8px 0 12px;
+  line-height: 1.35;
+}
+.lesson p {
+  color: #b5c2d5;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.lesson-visual {
+  min-height: 140px;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: radial-gradient(ellipse at center,
+  #1b3152,
+  #0d1a2a 73%);
+  text-align: center;
+  padding: 15px;
+  color: #d7e3f7;
+}
+.lesson-visual span {
+  font-size: 19px;
+  font-weight: 800;
+}
+.lesson-visual small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.pressure-art span {
+  font-family: Georgia,
+  serif;
+  font-size: 36px;
+}
+.water-art span {
+  font-size: 13px;
+}
+.energy-art span {
+  font-size: 47px;
+  color: #ffd98b;
+}
+.sources {
+  margin-top: 28px;
+  padding: 27px;
+  background: #101e30;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.sources h2 {
+  font-size: 24px;
+}
+.sources p {
+  color: #b5c2d5;
+  font-size: 13px;
+  max-width: 850px;
+}
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+}
+.source-links a {
+  color: #c2d1ff;
+  font-size: 12px;
+  text-decoration: none;
+}
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+.detail-meta span {
+  background: #112139;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: #c3d0e3;
+}
+@media(max-width: 900px) {
+  .topbar {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+  nav {
+    gap: 15px;
+  }
+  .live {
+    display: none;
+  }
+  .metric-grid {
+    grid-template-columns: repeat(2,
+    1fr);
+  }
+  .sky-layout {
+    grid-template-columns: 1fr;
+  }
+  .visible-list {
+    grid-template-columns: repeat(2,
+    1fr);
+  }
+  .hero-orbit {
+    width: min(380px,
+    40vw);
+  }
+}
+@media(max-width: 620px) {
+  body {
+    font-size: 14px;
+  }
+  .topbar {
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 11px 5vw;
+  }
+  .brand {
+    font-size: 13px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  nav a {
+    font-size: 11px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .hero-copy {
+    padding: 65px 0 0;
+  }
+  .hero-orbit {
+    justify-self: center;
+    width: 72vw;
+    margin: -8px 0 35px;
+  }
+  .section-block {
+    padding: 40px 0 50px;
+  }
+  .section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .city-control {
+    width: 100%;
+  }
+  .weather-layout,
+  .sky-teaser {
+    grid-template-columns: 1fr;
+  }
+  .current-card,
+  .forecast-card {
+    padding: 20px;
+  }
+  .temperature {
+    font-size: 58px;
+  }
+  .metric-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .metric-card {
+    padding: 14px;
+    min-height: 220px;
+  }
+  .metric-title {
+    font-size: 9px;
+  }
+  .metric-value strong {
+    font-size: 29px;
+  }
+  .metric-card p {
+    font-size: 11px;
+  }
+  .sky-teaser {
+    padding: 22px;
+  }
+  .science-strip {
+    grid-template-columns: 1fr;
+  }
+  .footer {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 18px 5vw;
+  }
+  .footer span {
+    width: 100%;
+    order: 3;
+  }
+  .subpage {
+    padding-top: 38px;
+  }
+  .sky-controls {
+    align-items: stretch;
+  }
+  .view-buttons {
+    width: 100%;
+  }
+  .view-buttons span {
+    width: 100%;
+  }
+  .sky-now {
+    margin-left: 0;
+  }
+  #sky-chart {
+    height: 95vw;
+    min-height: 300px;
+  }
+  .chart-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .chart-foot span:last-child {
+    display: none;
+  }
+  .visible-list {
+    grid-template-columns: 1fr;
+  }
+  .lesson {
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
+  }
+  .lesson-visual {
+    grid-column: 2;
+  }
+  .lesson h2 {
+    font-size: 21px;
+  }
+  .sources {
+    padding: 20px;
+  }
+}
+.sun-status {
+  flex-basis: 100%;
+  color: #c3cfe0;
+  background: #132139;
+  border-left: 2px solid #a9c1ff;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid #829ac4;
+  border-radius: 5px;
+  background: linear-gradient(135deg,
+  #1a2d49,
+  #13223a);
+  color: #edf3ff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: border-color .18s ease,
+  background .18s ease,
+  transform .18s ease;
+}
+.text-link:hover {
+  border-color: #c3d3ff;
+  background: #203654;
+  transform: translateY(-1px);
+}
+.home-sky-preview {
+  margin: 18px 0 17px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #0a1626;
+}
+.home-sky-list {
+  display: grid;
+  grid-template-columns: repeat(3,
+  1fr);
+  gap: 8px;
+  margin-top: 9px;
+}
+.home-sky-item {
+  display: grid;
+  gap: 3px;
+  padding: 9px;
+  background: #122139;
+  border-radius: 4px;
+}
+.home-sky-item strong {
+  font-size: 12px;
+}
+.home-sky-item span,
+.home-sky-list p {
+  color: var(--muted);
+  font-size: 10px;
+  margin: 0;
+  line-height: 1.5;
+}
+.constellation-profile {
+  display: grid;
+  grid-template-columns: minmax(0,
+  1.2fr) minmax(260px,
+  .8fr);
+  gap: 24px;
+  align-items: center;
+  margin: 24px 0;
+}
+.profile-copy .page-title {
+  font-size: clamp(38px,
+  5vw,
+  58px);
+  margin: 12px 0;
+}
+.profile-copy .page-lead {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+.diagram-card {
+  min-width: 0;
+  padding: 12px 15px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 45%,
+  #1b3152,
+  #0b1727 76%);
+}
+.diagram-card canvas {
+  display: block;
+  width: 100%;
+  height: 190px;
+}
+.diagram-card span {
+  display: block;
+  text-align: center;
+  color: #91a4c1;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+.star-section {
+  margin-top: 18px;
+}
+.star-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2,
+  minmax(0,
+  1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.star-detail-card {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #101f32;
+}
+.star-detail-card strong {
+  font-size: 13px;
+}
+.star-detail-card span {
+  color: #b5c3d7;
+  font-size: 11px;
+}
+.star-detail-card small {
+  color: #9eb4d5;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.source-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 39px;
+  padding: 8px 12px;
+  border: 1px solid #7188ad;
+  border-radius: 5px;
+  background: #14243a;
+  color: #e1eafa;
+  font-weight: 700;
+}
+.source-links a:hover {
+  border-color: #c0d0f3;
+  background: #203653;
+}
+@media(max-width:900px) {
+  .constellation-profile {
+    grid-template-columns: 1fr;
+  }
+  .diagram-card {
+    max-width: 560px;
+    width: 100%;
+  }
+}
+@media(max-width:620px) {
+  .home-sky-list {
+    grid-template-columns: 1fr;
+  }
+  .star-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-copy .page-title {
+    font-size: 42px;
+  }
+}
+.footer a:not(.brand) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #122139;
+  font-weight: 700;
+}
+.footer a:not(.brand):hover {
+  border-color: #a9c1ff;
+  background: #1b2e4a;
+}
+/* Keep the sky chart panel at its own content height beside the longer constellation list. */
+.sky-layout {
+  align-items: start;
+}
+.chart-panel {
+  align-self: start;
+}
+.list-toggle {
+  width:100%;
+  min-height:39px;
+  margin-top:10px;
+  border:1px solid #829ac4;
+  border-radius:5px;
+  background:#14243a;
+  color:#edf3ff;
+  font:inherit;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.list-toggle:hover {
+  border-color:#c3d3ff;
+  background:#203654;
+}
+/* Soft nebulae at the sides and a distant forest along the bottom. */
+body {
+  background:
+  radial-gradient(ellipse 23% 27% at 2% 37%,
+  rgba(113,
+  70,
+  170,
+  .25),
+  transparent 75%),
+  radial-gradient(ellipse 18% 24% at 97% 34%,
+  rgba(40,
+  133,
+  174,
+  .24),
+  transparent 76%),
+  radial-gradient(ellipse 12% 18% at 91% 48%,
+  rgba(177,
+  82,
+  145,
+  .13),
+  transparent 78%),
+  radial-gradient(ellipse at 72% 0%,
+  #14294a 0,
+  transparent 37%),
+  var(--bg);
+  background-attachment: fixed;
+}
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 132px;
+  opacity: .82;
+  background: linear-gradient(180deg,
+  #0a1720 4%,
+  #071018 72%);
+  clip-path: polygon(
+  0 100%,
+  0 73%,
+  2% 82%,
+  3.8% 53%,
+  5% 82%,
+  7% 68%,
+  8.5% 88%,
+  10.5% 46%,
+  12.5% 84%,
+  14% 64%,
+  16% 89%,
+  18% 55%,
+  20% 84%,
+  22.5% 70%,
+  24% 91%,
+  26.5% 42%,
+  29% 86%,
+  31% 62%,
+  33% 90%,
+  35% 72%,
+  37% 88%,
+  39.5% 48%,
+  42% 87%,
+  44% 66%,
+  46% 92%,
+  49% 59%,
+  51% 89%,
+  53% 74%,
+  55% 93%,
+  58% 46%,
+  60.5% 86%,
+  63% 65%,
+  65% 90%,
+  68% 55%,
+  70% 87%,
+  73% 70%,
+  75% 92%,
+  78% 43%,
+  80.5% 85%,
+  83% 64%,
+  85% 90%,
+  88% 53%,
+  90% 87%,
+  92.5% 69%,
+  94% 91%,
+  96% 48%,
+  98% 84%,
+  100% 65%,
+  100% 100%
+  );
+}
+.topbar,
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 1239px) {
+  body::after {
+    height: 82px;
+    opacity: .45;
+  }
+}
+/* Stars and nebulae blend into the full page background, with no hard side edge. */
+body {
+  background:
+  radial-gradient(circle at 8.6% 31%,
+  rgba(232,
+  242,
+  255,
+  .88) 0 1px,
+  transparent 2px),
+  radial-gradient(circle at 3.6% 42%,
+  rgba(203,
+  224,
+  255,
+  .72) 0 1px,
+  transparent 2px),
+  radial-gradient(circle at 6.9% 64%,
+  rgba(238,
+  245,
+  255,
+  .72) 0 1px,
+  transparent 2px),
+  radial-gradient(circle at 9.6% 76%,
+  rgba(206,
+  225,
+  255,
+  .64) 0 1px,
+  transparent 2px),
+  radial-gradient(circle at 91% 18%,
+  rgba(234,
+  244,
+  255,
+  .76) 0 1px,
+  transparent 2px),
+  radial-gradient(circle at 96% 49%,
+  rgba(212,
+  229,
+  255,
+  .7) 0 1px,
+  transparent 2px),
+  radial-gradient(circle at 89% 66%,
+  rgba(238,
+  245,
+  255,
+  .72) 0 1px,
+  transparent 2px),
+  radial-gradient(ellipse 23% 27% at 2% 37%,
+  rgba(113,
+  70,
+  170,
+  .25),
+  transparent 75%),
+  radial-gradient(ellipse 18% 24% at 97% 34%,
+  rgba(40,
+  133,
+  174,
+  .24),
+  transparent 76%),
+  radial-gradient(ellipse 12% 18% at 91% 48%,
+  rgba(177,
+  82,
+  145,
+  .13),
+  transparent 78%),
+  radial-gradient(ellipse at 72% 0%,
+  #14294a 0,
+  transparent 37%),
+  var(--bg);
+  background-attachment: fixed;
+}
