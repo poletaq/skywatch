@@ -1363,3 +1363,9 @@ body {
 
 /* Keep site navigation visible while the page scrolls. */
 .topbar { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+
+/* Pin the navigation over the page and preserve its space in the layout. */
+.topbar { position: fixed; inset: 0 0 auto; width: 100%; z-index: 100; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+body { padding-top: 76px; }
+@media (max-width: 620px) { body { padding-top: 96px; } }
